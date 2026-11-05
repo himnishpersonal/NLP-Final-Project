@@ -1,0 +1,11 @@
+checkpoint: outputs/mac/english/seed_42
+train: data/prepared/adapt_es_50.jsonl
+validation: data/prepared/validation_es.jsonl
+output: outputs/mac/spanish_50
+learning_rate: 0.00002
+epochs: 2
+batch_size: 1
+max_length: 128
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+attention_implementation: eager

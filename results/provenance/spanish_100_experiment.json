@@ -1,0 +1,80 @@
+{
+  "config": {
+    "checkpoint": "outputs/mac/english/seed_42",
+    "train": "data/prepared/adapt_es_100.jsonl",
+    "validation": "data/prepared/validation_es.jsonl",
+    "output": "outputs/mac/spanish_100",
+    "learning_rate": 2e-05,
+    "epochs": 2,
+    "batch_size": 1,
+    "max_length": 128,
+    "gradient_accumulation_steps": 8,
+    "gradient_checkpointing": true,
+    "attention_implementation": "eager"
+  },
+  "data_hashes": {
+    "train": "a916e54daa306977bf1f0c9019454eb5072c6a4a5f2b9cabb9c8f82e490f144e",
+    "validation": "2f84f009f7c3a99e6fd42d22af2820d27bd167a554ad381fea589fa7a66666f7"
+  },
+  "seed": 42,
+  "source_revision": null,
+  "source_checkpoint": "outputs/mac/english/seed_42",
+  "benchmark": false,
+  "steps": 26,
+  "seconds": 41.76842070801649,
+  "seconds_per_step": 1.6064777195390958,
+  "peak_allocated_bytes": null,
+  "gpu": "Apple MPS",
+  "precision": "fp32",
+  "attention_implementation": "eager",
+  "checkpoint_policy": "best validation accuracy; model weights only; no optimizer resume state",
+  "mps_current_allocated_bytes": 3363311872,
+  "torch": "2.15.0",
+  "cuda": null,
+  "best_checkpoint": null,
+  "history": [
+    {
+      "loss": 1.0097,
+      "grad_norm": 13.818244934082031,
+      "learning_rate": 1.416666666666667e-05,
+      "epoch": 0.8,
+      "step": 10
+    },
+    {
+      "eval_loss": 0.9458876252174377,
+      "eval_accuracy": 0.5433333333333333,
+      "eval_macro_f1": 0.5393167557850881,
+      "eval_runtime": 4.6067,
+      "eval_samples_per_second": 65.123,
+      "eval_steps_per_second": 65.123,
+      "epoch": 1.0,
+      "step": 13
+    },
+    {
+      "loss": 0.8666,
+      "grad_norm": 14.856977462768555,
+      "learning_rate": 5.833333333333334e-06,
+      "epoch": 1.56,
+      "step": 20
+    },
+    {
+      "eval_loss": 0.9279301166534424,
+      "eval_accuracy": 0.55,
+      "eval_macro_f1": 0.5513288410272584,
+      "eval_runtime": 4.3566,
+      "eval_samples_per_second": 68.861,
+      "eval_steps_per_second": 68.861,
+      "epoch": 2.0,
+      "step": 26
+    },
+    {
+      "train_runtime": 41.6876,
+      "train_samples_per_second": 4.798,
+      "train_steps_per_second": 0.624,
+      "total_flos": 4958043465312.0,
+      "train_loss": 0.9270157814025879,
+      "epoch": 2.0,
+      "step": 26
+    }
+  ]
+}

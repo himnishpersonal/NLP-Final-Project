@@ -1,0 +1,63 @@
+{
+  "seed": 42,
+  "selected_ids": [
+    "test:4093",
+    "test:4550",
+    "test:563",
+    "test:846",
+    "test:3122",
+    "test:4857",
+    "test:1649",
+    "test:2812",
+    "test:4541",
+    "test:2495",
+    "test:1459",
+    "test:3144",
+    "test:301",
+    "test:351",
+    "test:4915",
+    "test:729",
+    "test:1738",
+    "test:1341",
+    "test:4653",
+    "test:1750",
+    "test:3442",
+    "test:4853",
+    "test:848",
+    "test:1240",
+    "test:4623",
+    "test:930",
+    "test:903",
+    "test:2106",
+    "test:3720",
+    "test:1821"
+  ],
+  "selection_group_counts": {
+    "50_improvement_lost_200": 8,
+    "neutral_predicted_contradiction_200": 8,
+    "contradiction_corrected_200": 8,
+    "translation_fidelity_candidate": 6
+  },
+  "candidate_pool_counts": {
+    "50_improvement_lost_200": 8,
+    "neutral_predicted_contradiction_200": 33,
+    "contradiction_corrected_200": 27,
+    "translation_fidelity_candidate": 8
+  },
+  "selected_tag_counts": {
+    "50_correct_200_wrong": 11,
+    "50_improvement_lost_200": 8,
+    "translation_vs_english_reference_disagreement": 8,
+    "translation_fidelity_candidate": 8,
+    "neutral_predicted_contradiction_200": 8,
+    "contradiction_corrected_200": 11
+  },
+  "input_fingerprints": {
+    "zero_shot": "153651b2be7f8ffa94a209babf6015f183895e3f9731b6f68f7aad62a28f1b92",
+    "adapt_50": "97bb496da624102dbc19811bbcb4b0c5f6306678458ebc761c4155a49fbb6321",
+    "adapt_100": "c2add54ac60e2a36f1cff9ff72d3ff2b8e094b5557c5886855508e45e7a817fc",
+    "adapt_200": "3b461a7b9791f4fa0f03bb5bb9615c4cf9f0a506529bab2aea38fdc28a5cbd13",
+    "translate_test": "e23b7763187256ec7996b115a082edb3ccd4d78c6e348c17160bff8de527fb17"
+  },
+  "note": "Translation-fidelity candidates are provisional agent-selected cases from text inspection. Other pools are prediction-based. Targeted, overlapping diagnostic pools; not a representative failure sample. Translation disagreement is not evidence of meaning change. Human fields are unverified until reviewed."
+}

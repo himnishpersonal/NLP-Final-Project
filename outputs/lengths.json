@@ -1,0 +1,121 @@
+{
+  "adapt_es": {
+    "n": 200,
+    "max": 83,
+    "examples_over_128": [],
+    "fraction_over_128": 0.0,
+    "fraction_over_256": 0.0,
+    "fraction_over_512": 0.0
+  },
+  "test_en": {
+    "n": 300,
+    "max": 96,
+    "examples_over_128": [],
+    "fraction_over_128": 0.0,
+    "fraction_over_256": 0.0,
+    "fraction_over_512": 0.0
+  },
+  "test_es": {
+    "n": 300,
+    "max": 99,
+    "examples_over_128": [],
+    "fraction_over_128": 0.0,
+    "fraction_over_256": 0.0,
+    "fraction_over_512": 0.0
+  },
+  "train_en": {
+    "n": 10000,
+    "max": 294,
+    "examples_over_128": [
+      {
+        "id": "train:50231",
+        "language": "en",
+        "premise": "Although the rule qualifies as a covered rule within the meaning of the Unfunded Mandates Reform Act ( Act ) , it appears not to qualify as either a federal intergovernmental mandate or a federal private sector mandate because it results in a duty arising from participation in a voluntary Federal program ( Section 421 ( 5 ) ( a ) ( i ) ( II ) and ( 7 ) ( A ) ( ii ) of the Congressional Budget and Impoundment Control Act of 1974 as added by Pub .",
+        "hypothesis": "The rule cannot possibly be covered under any existing act .",
+        "label": 2
+      },
+      {
+        "id": "train:245149",
+        "language": "en",
+        "premise": "yeah the only thing you 've got to watch is when that creek comes up we camped next to one one time when we were there a couple of summers ago and we figured we were up a long way off and then it rained that night and we thought well wonder how far off we are and we got up the next day and that creek that had been fifty or sixty feet from our site of our tent was now about three feet away and it 's like oh well maybe we ought to move just a touch so that was kind of funny",
+        "hypothesis": "You have to watch when the creek comes up .",
+        "label": 0
+      },
+      {
+        "id": "train:204640",
+        "language": "en",
+        "premise": "um-hum um-hum absolutely and that i i don 't know if uh i don 't know if everybody understands all the implications on that too even even if you you know if you take uh a a drug that was prescribed prescribed for you but the the prescription has run out you still had some left and you happen to take an extra penicillin well penicillin 's not on the list but you know yeah i i think you understand what i 'm getting at it it can still show up and it can still flag as a positive and and those kinds of things obviously that 's not the intent",
+        "hypothesis": "It 's no problem to take left-over prescriptions well after their intended time period .",
+        "label": 2
+      },
+      {
+        "id": "train:375146",
+        "language": "en",
+        "premise": "RESPONSIBILITY SEGMENT - A significant organizational , operational , functional , or process component which has the following ( a ) its manager reports to the entity 's top management ; ( b ) it is responsible for carrying out a mission , performing a line of activities or services , or producing one or a group of products ; and ( c ) for financial reporting and cost management purposes , its resources and results of operations can be clearly distinguished , physically and operationally , from those of other segments of the entity .",
+        "hypothesis": "Divisions are broken out into sectors depending on specific criteria .",
+        "label": 0
+      },
+      {
+        "id": "train:333980",
+        "language": "en",
+        "premise": "This culture-nature split corresponds , in Walcott 's personal mythology , with a split in his European education and Caribbean childhood ; his two homes , in Boston and St. Lucia ; the two races , white and black , of his ancestry ; and the two languages I know--one so rich / in its imperial intimacies , its echo of privilege , / the other like the orange words of a hillside in drought-- / but my love of both wide as the Atlantic is large .",
+        "hypothesis": "Walcott was originally a child in Jamaica .",
+        "label": 1
+      },
+      {
+        "id": "train:309820",
+        "language": "en",
+        "premise": "Strategic planning , building partnerships , human capital strategies , financial management and other critical factors will make the difference between a department that can quickly rise to the challenge of its mission and one that might otherwise become mired in major problems and obstacles that hamper efforts to protect the nation from terrorism .",
+        "hypothesis": "Financial management , human capital strategies and building partnerships are completely unimportant factors , which make no difference between departments that can quickly rise to the challenge of its mission , and a department that might become mired in different problems and obstacles .",
+        "label": 2
+      },
+      {
+        "id": "train:342545",
+        "language": "en",
+        "premise": "Early in the 1970 's when evaluators wanted to design studies that would capture some implementation or outcome features that were different or expensive to measure reliably on a large scale-for example , the way a large organization handled a complex innovation or the effect of an education program on motivation to learn or growth in self-confidence-they felt caught between risking considerable effort in trying to quantify qualitative variables and risking the criticism that they were ignoring really important things because they could not be measured .",
+        "hypothesis": "Evaluators wanted to design studies that look at how an organization keeps things as they are .",
+        "label": 2
+      },
+      {
+        "id": "train:76405",
+        "language": "en",
+        "premise": "yeah um actually it turned out in our case um i know somebody who when they tried to defrost their car cracked their windshield um though occasionally it can be dethawed in our case we didn 't um we didn 't have the problem because my we keep my wife 's car in the garage so her car didn 't get iced over you know it wasn 't um um it was a little bit cold in her car in the morning but it wasn 't iced over so i just left my car out there for a couple of days and um within two or three days it was it was actually warm enough that everything melted um it was it was actually one of the most beautiful sights i 've ever seen because everything looks you know if you can imagine just seeing everything coated in a nice clean sheet of ice and and and it looks really nice the whole whole place but um it got you know after the initial storm it got worse as things started to melt because um as things melted branches shifted and started to fall again so we 're still cleaning up we actually left the last people got power i guess yesterday and we left the state of emergency last night or something at like midnight so it 's it 's it 's not fun",
+        "hypothesis": "Defrosting a car can be done by anyone with a grade school education and hot water .",
+        "label": 2
+      },
+      {
+        "id": "train:99544",
+        "language": "en",
+        "premise": "so uh the only uh i guess the the big discussion just kind of what you were mentioning has been the color we ended up with our our living and dining room are now uh kind of a a light peach color with uh and it 's got all the old original hardwood trim and stuff so we 've got the trim in kind of uh kind of an off-white and this is really the first uh interior painting project that i 've attacked and it 's it 's been uh it 's been something else to say the least we we had the same type of situation uh the walls were uh uh well they weren 't the color difference wasn 't so bad but uh there was semigloss underneath",
+        "hypothesis": "We painted our living room and dining room a light peach color and painted the trim in off white , it has been a lot of work .",
+        "label": 1
+      },
+      {
+        "id": "train:55798",
+        "language": "en",
+        "premise": "in terms of you know some real landmark bills passing and things like that such that you know people cause thing about civil rights is people take it for granted now i mean my generation doesn 't can 't rest on the the glow of having achieved civil rights because we were born into an assumption that you know yes there 's still some racism but you know basically things are the assumption things are basically kind of taken care of and there 's a notion of fairness that um while still far from perfect is much more established i think",
+        "hypothesis": "Racism is non existant after the civil rights achievement .",
+        "label": 2
+      }
+    ],
+    "fraction_over_128": 0.0045,
+    "fraction_over_256": 0.0003,
+    "fraction_over_512": 0.0
+  },
+  "validation_en": {
+    "n": 300,
+    "max": 74,
+    "examples_over_128": [],
+    "fraction_over_128": 0.0,
+    "fraction_over_256": 0.0,
+    "fraction_over_512": 0.0
+  },
+  "validation_es": {
+    "n": 300,
+    "max": 86,
+    "examples_over_128": [],
+    "fraction_over_128": 0.0,
+    "fraction_over_256": 0.0,
+    "fraction_over_512": 0.0
+  }
+}

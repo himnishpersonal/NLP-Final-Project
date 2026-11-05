@@ -49,7 +49,11 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(
         name, revision=meta["revision"], src_lang="spa_Latn"
     )
-    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    device = (
+        "cuda"
+        if torch.cuda.is_available()
+        else "mps" if torch.backends.mps.is_available() else "cpu"
+    )
     model = (
         AutoModelForSeq2SeqLM.from_pretrained(name, revision=meta["revision"])
         .to(device)

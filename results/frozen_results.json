@@ -1,0 +1,27 @@
+{
+  "description": "Frozen seed-42 results, original comparisons and provenance. These are not replaced by cleaned analyses or manual review. Human review fields remain editable and are not locked.",
+  "sha256": {
+    "outputs/analysis/comparison.json": "3b50b1b2e661a5eda3579df4257889848ac592b0bfa4de4047a050f0a345c19a",
+    "outputs/learning_curve/comparison.json": "287ab8d77948cdbb44151016369ff6fd456efd60e475b78a407ff4c7d6a3232b",
+    "outputs/learning_curve/results.csv": "9e9693ebbff1150c558c8136866cb73fc9c0878192b3b455cedb4cfc45646e31",
+    "outputs/predictions/adapted.jsonl": "20885ad252f8b87f28b56648d02d1904b19b48f7fcb9c47bb9b988139b8f591e",
+    "outputs/predictions/adapted.jsonl.metrics.json": "44b159a2c4cbc3d0051ef9cdc07e1354d26004a99372805258e23df0c669a3c5",
+    "outputs/predictions/adapted_100.jsonl": "ee2a15e60b20fef03dcec24ac58f27f9e65ae0b76e5256602c11a0e45ebcbec3",
+    "outputs/predictions/adapted_100.jsonl.metrics.json": "00aa1e7c2990086e3dd4df9c48aaa62162b0cb2c0525041b4942cd6b4d510e54",
+    "outputs/predictions/adapted_50.jsonl": "e23f7d64811452b2618c8e680456123a72d7f8cbe6f226407b9ac8d1d458481e",
+    "outputs/predictions/adapted_50.jsonl.metrics.json": "0ea7e9d96e89b0e17a58125635c6025560896d964fed31f4799ecaf0e792c251",
+    "outputs/predictions/english.jsonl": "6ddbe57aeef160120d29000633c7c634ef668588f79b5c9d386f96903e53bb76",
+    "outputs/predictions/english.jsonl.metrics.json": "2524647be82112cf387320c8039bf6be616e6f8863ca1b925365ac1d4acab65e",
+    "outputs/predictions/spanish.jsonl": "e96c5bbcf856cb2e34b1594576dcbfc64039fc89c458858e8b1005fdd9fbb346",
+    "outputs/predictions/spanish.jsonl.metrics.json": "0c45cee727ed41d4a1f5034fcc7868817dcbf9c5a69f875e362521594645d693",
+    "outputs/predictions/translated.jsonl": "531dbc258fac5dc8c61eb1de56de1f9c4279e469037ec169aa8dfc46937f74cf",
+    "outputs/predictions/translated.jsonl.metrics.json": "3ed0ce7c85e6bec2e7348a316af4c106ffc34f453c61abebc890608ff6b92e3c",
+    "results/provenance/dataset_manifest.json": "ad093e494fd6a85e90d76c035c110ba41ac978f818c5c21ea67d12cd8e16c822",
+    "results/provenance/english_experiment.json": "b8b50c589abd6905065046fc2bb03da3fbfdb0a8763051222cb1a876b775ba84",
+    "results/provenance/learning_curve_manifest.json": "04f5f96d875d515d649c4473a5b47ca4f64bfad5d5c432f3f8511b342bbf52f8",
+    "results/provenance/spanish_100_experiment.json": "c3700ad5de479bd7bbbc93a3ef756ccc72d740cceb8a7b3c7f590a2fd9d617cd",
+    "results/provenance/spanish_50_experiment.json": "daf899edd98fdb923097a15806a4b117486590eb04cfcd27671b338ec716025b",
+    "results/provenance/spanish_experiment.json": "37749ba62e1502ea626c6e17cbb25e8f01f0f5c9d2e607736b09bf0726b78b13",
+    "results/provenance/translation_metadata.json": "e1e96c31addb7fa50bd3d7d7c98f6508fdb7c2134e4bf4959c5324ba305fd3dc"
+  }
+}

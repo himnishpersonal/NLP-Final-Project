@@ -8,7 +8,8 @@ def load_classifier(checkpoint, revision=None, attention_implementation=None):
     tokenizer = AutoTokenizer.from_pretrained(checkpoint, revision=revision)
     attention_options = (
         {"attn_implementation": attention_implementation}
-        if attention_implementation is not None else {}
+        if attention_implementation is not None
+        else {}
     )
     model = AutoModelForSequenceClassification.from_pretrained(
         checkpoint,

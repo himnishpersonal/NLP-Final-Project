@@ -6,8 +6,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.utils import read_jsonl, index_rows, write_json
-from src.metrics import classification, paired_difference
+from src.utils import read_jsonl, write_json
+from src.metrics import paired_difference
+from src.analysis import align_predictions, prediction_metrics
+from src.plots import confusion_matrix_plot
 
 
 def main():
@@ -18,24 +20,23 @@ def main():
     p.add_argument("--translated", required=True)
     p.add_argument("--output", default="outputs/analysis")
     a = p.parse_args()
-    sets = {
-        k: index_rows(read_jsonl(getattr(a, k)))
-        for k in ("english", "spanish", "adapted", "translated")
-    }
-    ids = sorted(sets["spanish"])
-    if any(set(s) != set(ids) for s in sets.values()):
-        raise ValueError("Prediction ID sets differ")
-    if any(len({s[i]["label"] for s in sets.values()}) != 1 for i in ids):
-        raise ValueError("Gold labels differ")
+    out = Path(a.output)
+    if out.exists():
+        raise FileExistsError(
+            "Use a new output directory to preserve prior results and annotations"
+        )
+    ids, sets = align_predictions(
+        {
+            name: read_jsonl(getattr(a, name))
+            for name in ("english", "spanish", "adapted", "translated")
+        }
+    )
     correct = {
         k: [s[i]["prediction"] == s[i]["label"] for i in ids] for k, s in sets.items()
     }
     result = {
         "metrics": {
-            k: classification(
-                [s[i]["label"] for i in ids], [s[i]["prediction"] for i in ids]
-            )
-            for k, s in sets.items()
+            k: prediction_metrics([s[i] for i in ids]) for k, s in sets.items()
         },
         "transfer_gap": paired_difference(correct["spanish"], correct["english"]),
         "adaptation_gain": paired_difference(correct["spanish"], correct["adapted"]),
@@ -64,17 +65,9 @@ def main():
     fig.savefig(out / "accuracy.png")
     plt.close(fig)
     for name, metrics in result["metrics"].items():
-        fig, ax = plt.subplots()
-        ax.imshow(metrics["confusion_matrix"])
-        ax.set(
-            xlabel="Predicted label",
-            ylabel="Gold label",
-            xticks=range(3),
-            yticks=range(3),
+        confusion_matrix_plot(
+            metrics["confusion_matrix"], out / f"{name}_confusion.png", name
         )
-        fig.tight_layout()
-        fig.savefig(out / f"{name}_confusion.png")
-        plt.close(fig)
     # Sample across help, harm and persistent errors, rather than only improvements.
     buckets = {"helps": [], "hurts": [], "other_errors": []}
     for i in ids:

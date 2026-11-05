@@ -1,0 +1,222 @@
+{
+  "zero_shot": {
+    "n": 300,
+    "accuracy": 0.56,
+    "macro_f1": 0.5559902348784667,
+    "per_class_f1": [
+      0.5384615384615384,
+      0.5789473684210527,
+      0.550561797752809
+    ],
+    "confusion_matrix": [
+      [
+        42,
+        45,
+        13
+      ],
+      [
+        7,
+        77,
+        16
+      ],
+      [
+        7,
+        44,
+        49
+      ]
+    ],
+    "gain_vs_zero_shot": {
+      "difference_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42
+    }
+  },
+  "translated": {
+    "n": 300,
+    "accuracy": 0.5933333333333334,
+    "macro_f1": 0.5933804959642924,
+    "per_class_f1": [
+      0.6064516129032258,
+      0.5992217898832685,
+      0.574468085106383
+    ],
+    "confusion_matrix": [
+      [
+        47,
+        38,
+        15
+      ],
+      [
+        4,
+        77,
+        19
+      ],
+      [
+        4,
+        42,
+        54
+      ]
+    ],
+    "gain_vs_zero_shot": {
+      "difference_pp": 3.3333333333333335,
+      "ci95_pp": [
+        -0.6666666666666666,
+        7.333333333333333
+      ],
+      "bootstrap_repetitions": 10000,
+      "seed": 42
+    }
+  },
+  "runs": [
+    {
+      "size": 50,
+      "seed": 42,
+      "predictions": "outputs/predictions/adapted_50.jsonl",
+      "n": 300,
+      "accuracy": 0.59,
+      "macro_f1": 0.5905660261173351,
+      "per_class_f1": [
+        0.6413043478260869,
+        0.5798319327731093,
+        0.550561797752809
+      ],
+      "confusion_matrix": [
+        [
+          59,
+          29,
+          12
+        ],
+        [
+          14,
+          69,
+          17
+        ],
+        [
+          11,
+          40,
+          49
+        ]
+      ],
+      "gain_vs_zero_shot": {
+        "difference_pp": 3.0,
+        "ci95_pp": [
+          -0.6666666666666666,
+          6.666666666666667
+        ],
+        "bootstrap_repetitions": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "size": 100,
+      "seed": 42,
+      "predictions": "outputs/predictions/adapted_100.jsonl",
+      "n": 300,
+      "accuracy": 0.5733333333333334,
+      "macro_f1": 0.5741701672020426,
+      "per_class_f1": [
+        0.5847953216374269,
+        0.5555555555555556,
+        0.5821596244131455
+      ],
+      "confusion_matrix": [
+        [
+          50,
+          28,
+          22
+        ],
+        [
+          11,
+          60,
+          29
+        ],
+        [
+          10,
+          28,
+          62
+        ]
+      ],
+      "gain_vs_zero_shot": {
+        "difference_pp": 1.3333333333333333,
+        "ci95_pp": [
+          -3.0,
+          5.666666666666667
+        ],
+        "bootstrap_repetitions": 10000,
+        "seed": 42
+      }
+    },
+    {
+      "size": 200,
+      "seed": 42,
+      "predictions": "outputs/predictions/adapted.jsonl",
+      "n": 300,
+      "accuracy": 0.59,
+      "macro_f1": 0.5844889383265356,
+      "per_class_f1": [
+        0.5913978494623656,
+        0.5287356321839081,
+        0.6333333333333333
+      ],
+      "confusion_matrix": [
+        [
+          55,
+          14,
+          31
+        ],
+        [
+          21,
+          46,
+          33
+        ],
+        [
+          10,
+          14,
+          76
+        ]
+      ],
+      "gain_vs_zero_shot": {
+        "difference_pp": 3.0,
+        "ci95_pp": [
+          -2.6666666666666665,
+          8.666666666666666
+        ],
+        "bootstrap_repetitions": 10000,
+        "seed": 42
+      }
+    }
+  ],
+  "summary_by_size": {
+    "50": {
+      "runs": 1,
+      "mean_accuracy": 0.59,
+      "min_accuracy": 0.59,
+      "max_accuracy": 0.59,
+      "sd_accuracy": null
+    },
+    "100": {
+      "runs": 1,
+      "mean_accuracy": 0.5733333333333334,
+      "min_accuracy": 0.5733333333333334,
+      "max_accuracy": 0.5733333333333334,
+      "sd_accuracy": null
+    },
+    "200": {
+      "runs": 1,
+      "mean_accuracy": 0.59,
+      "min_accuracy": 0.59,
+      "max_accuracy": 0.59,
+      "sd_accuracy": null
+    }
+  },
+  "caveats": [
+    "Exploratory extension after initial test inspection.",
+    "Two epochs per size: exposure and optimizer steps vary with size.",
+    "Bootstrap intervals are per fitted checkpoint, not seed variability.",
+    "One nested subset chain; optimizer seeds do not measure subset variability."
+  ]
+}

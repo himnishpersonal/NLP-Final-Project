@@ -1,0 +1,9 @@
+{
+  "model": "facebook/nllb-200-distilled-600M",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "input_hash": "a2b0a949500bb57a5d0de01b6fa10067984d58419d07f29a36dc4b255983d07a",
+  "src_lang": "spa_Latn",
+  "tgt_lang": "eng_Latn",
+  "num_beams": 4,
+  "max_new_tokens": 512
+}

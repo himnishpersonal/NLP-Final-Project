@@ -1,0 +1,2 @@
+# Preserve historical CSV bytes (including CRLF) and avoid spurious whitespace warnings.
+*.csv -text whitespace=cr-at-eol

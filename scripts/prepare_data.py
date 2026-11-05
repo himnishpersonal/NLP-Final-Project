@@ -22,7 +22,9 @@ def main():
     # materialize fifteen translations for each of 392k source examples.
     training = load_dataset("facebook/xnli", "en", split="train", revision=revision)
     dataset = {
-        split: load_dataset("facebook/xnli", "all_languages", split=split, revision=revision)
+        split: load_dataset(
+            "facebook/xnli", "all_languages", split=split, revision=revision
+        )
         for split in ("validation", "test")
     }
     if dataset["test"].features["label"].names != LABELS:
