@@ -31,8 +31,9 @@ def main():
 
     c = yaml.safe_load(Path(a.config).read_text())
     set_seed(a.seed)
-    if not torch.cuda.is_available():
-        raise RuntimeError("Training requires CUDA; run on RTX 3060 or Colab GPU")
+    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    if device == "cpu":
+        raise RuntimeError("No CUDA or Apple MPS GPU available")
     checkpoint = c["checkpoint"]
     revision = None
     if not Path(checkpoint).is_dir():
@@ -47,10 +48,20 @@ def main():
             raise ValueError("Cannot adapt a benchmark checkpoint")
     out = Path(c["output"]) / f"seed_{a.seed}"
     if a.benchmark_steps:
-        out = out / "benchmark"
-    if out.exists():
+        base = out / "benchmark"
+        out = base
+        attempt = 2
+        while out.exists():
+            out = base.with_name(f"benchmark_{attempt}")
+            attempt += 1
+    elif out.exists() and any(
+        not (child.is_dir() and (child.name == "benchmark" or
+             child.name.startswith("benchmark_"))) for child in out.iterdir()
+    ):
         raise FileExistsError(f"Refusing to overwrite {out}")
-    tokenizer, model = load_classifier(checkpoint, revision)
+    attention = c.get("attention_implementation", "eager" if device == "mps" else "sdpa")
+    tokenizer, model = load_classifier(checkpoint, revision, attention)
+    print(f"Training on {device}; attention={attention}; output={out}", flush=True)
     train = tokenize(read_jsonl(c["train"]), tokenizer, c["max_length"])
     validation = tokenize(read_jsonl(c["validation"]), tokenizer, c["max_length"])
     args = TrainingArguments(
@@ -64,10 +75,12 @@ def main():
         max_steps=a.benchmark_steps if a.benchmark_steps else -1,
         weight_decay=0.01,
         warmup_ratio=0.06,
-        fp16=True,
+        fp16=device == "cuda",
+        optim="adamw_torch",
+        dataloader_pin_memory=device == "cuda",
         eval_strategy="epoch",
-        save_strategy="epoch",
-        load_best_model_at_end=True,
+        save_strategy="no" if a.benchmark_steps else "epoch",
+        load_best_model_at_end=not bool(a.benchmark_steps),
         metric_for_best_model="accuracy",
         greater_is_better=True,
         save_total_limit=2,
@@ -91,12 +104,14 @@ def main():
             if k in ("accuracy", "macro_f1")
         },
     )
-    torch.cuda.reset_peak_memory_stats()
+    if device == "cuda":
+        torch.cuda.reset_peak_memory_stats()
     start = time.monotonic()
     trainer.train()
     elapsed = time.monotonic() - start
-    trainer.save_model(str(out))
-    tokenizer.save_pretrained(out)
+    if not a.benchmark_steps:
+        trainer.save_model(str(out))
+        tokenizer.save_pretrained(out)
     write_json(
         out / "experiment.json",
         {
@@ -112,8 +127,11 @@ def main():
             "steps": trainer.state.global_step,
             "seconds": elapsed,
             "seconds_per_step": elapsed / trainer.state.global_step,
-            "peak_allocated_bytes": torch.cuda.max_memory_allocated(),
-            "gpu": torch.cuda.get_device_name(),
+            "peak_allocated_bytes": torch.cuda.max_memory_allocated() if device == "cuda" else None,
+            "gpu": torch.cuda.get_device_name() if device == "cuda" else "Apple MPS",
+            "precision": "fp16" if device == "cuda" else "fp32",
+            "attention_implementation": attention,
+            "mps_current_allocated_bytes": torch.mps.current_allocated_memory() if device == "mps" else None,
             "torch": torch.__version__,
             "cuda": torch.version.cuda,
             "best_checkpoint": trainer.state.best_model_checkpoint,

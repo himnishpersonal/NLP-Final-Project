@@ -60,3 +60,19 @@ The analysis command creates JSON comparisons, PNG plots, and a blank human-revi
 - Translation model and CC BY-NC 4.0 license: https://huggingface.co/facebook/nllb-200-distilled-600M
 
 Use the Colab notebook to invoke these same scripts. Mount persistent storage and set output paths there before GPU runs. Prepare a 6–8-page NeurIPS 2026 report plus references and a 5–6-minute video; add 5–10 relevant literature citations. Submit code and report PDF, with the unlisted video link near the top; exclude datasets, checkpoint weights, translation caches and video files. The report outline contains placeholders, not fabricated findings.
+
+## M3 Mac (16 GB)
+
+Use `configs/english_mac.yaml` and `configs/spanish_adapt_mac.yaml`. These use FP32 on MPS, microbatch 1, accumulation 8 and gradient checkpointing. This is a conservative starting point, not a measured memory fit. Mac outputs are separate from CUDA outputs. Benchmark runs skip checkpoint saving; full runs still save checkpoints. MPS logging records current allocation at completion, not peak allocation.
+
+```sh
+.venv/bin/python -c 'import torch; print(torch.backends.mps.is_available())'
+.venv/bin/python scripts/prepare_data.py
+.venv/bin/python scripts/audit_lengths.py
+.venv/bin/python scripts/train.py --config configs/english_mac.yaml --benchmark-steps 50
+# After inspecting lengths, memory pressure and measured time:
+.venv/bin/python scripts/train.py --config configs/english_mac.yaml
+.venv/bin/python scripts/train.py --config configs/spanish_adapt_mac.yaml
+```
+
+MPS must report True in your Terminal. Restricted agent sessions may not expose the GPU. Training requires GPU access and will fail rather than silently train on CPU. Evaluation and translation automatically use MPS when available. Use the Mac checkpoint paths for evaluation. Benchmark seconds per step includes validation, so it is not a pure training-throughput estimate. Preserve `experiment.json` and the dataset manifest with your results.

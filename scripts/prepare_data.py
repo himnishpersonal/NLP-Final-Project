@@ -18,13 +18,23 @@ def main():
     from huggingface_hub import HfApi
 
     revision = HfApi().dataset_info("facebook/xnli", revision=a.revision).sha
-    dataset = load_dataset("facebook/xnli", "all_languages", revision=revision)
+    # Load only English training text; multilingual training would needlessly
+    # materialize fifteen translations for each of 392k source examples.
+    training = load_dataset("facebook/xnli", "en", split="train", revision=revision)
+    dataset = {
+        split: load_dataset("facebook/xnli", "all_languages", split=split, revision=revision)
+        for split in ("validation", "test")
+    }
     if dataset["test"].features["label"].names != LABELS:
         raise ValueError("Unexpected dataset label mapping")
     data = {
-        s: [aligned(r, s, i) for i, r in enumerate(dataset[s])]
-        for s in ("train", "validation", "test")
+        split: [aligned(r, split, i) for i, r in enumerate(dataset[split])]
+        for split in ("validation", "test")
     }
+    data["train"] = [
+        {"en": {"id": f"train:{i}", "language": "en", **r}}
+        for i, r in enumerate(training)
+    ]
     splits = partition(data, a.seed)
     out = Path(a.output)
     if (out / "manifest.json").exists():
