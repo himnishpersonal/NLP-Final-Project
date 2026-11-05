@@ -1,0 +1,10 @@
+checkpoint: FacebookAI/xlm-roberta-base
+train: data/prepared/train_en.jsonl
+validation: data/prepared/validation_en.jsonl
+output: outputs/english
+learning_rate: 0.00002
+epochs: 2
+batch_size: 8
+max_length: 128
+gradient_accumulation_steps: 1
+gradient_checkpointing: false
