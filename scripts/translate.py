@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Generate and resume a provenance-checked Spanish-to-English cache."""
-
 import argparse
 from pathlib import Path
 import sys

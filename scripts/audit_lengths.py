@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Measure truncation before freezing the sequence length."""
-
 import argparse
 from pathlib import Path
 import sys

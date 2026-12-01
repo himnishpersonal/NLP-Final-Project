@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Training is only started by explicitly invoking this command."""
-
 import argparse
 import json
 import hashlib
@@ -70,8 +67,6 @@ def main():
     attention = c.get(
         "attention_implementation", "eager" if device == "mps" else "sdpa"
     )
-    # Save model weights only: optimizer states roughly triple disk requirements.
-    # Enough headroom for an old best, a new best, and the final exported model.
     storage_path = out.resolve()
     while not storage_path.exists():
         storage_path = storage_path.parent

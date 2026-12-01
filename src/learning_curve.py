@@ -1,5 +1,3 @@
-"""Nested adaptation subsets and comparisons on aligned evaluation examples."""
-
 import random
 from collections import Counter
 
@@ -8,7 +6,6 @@ from .analysis import align_predictions, prediction_metrics
 from .utils import index_rows
 
 COUNTS = {50: (17, 17, 16), 100: (34, 33, 33), 200: (67, 67, 66)}
-
 
 def nested_subsets(rows, seed=42):
     """Preserve the original 200-example condition and nest smaller class samples."""
@@ -33,10 +30,8 @@ def nested_subsets(rows, seed=42):
             for label, count in enumerate(COUNTS[size])
             for r in pools[label][:count]
         }
-        # Preserve parent order: all sizes inherit the same underlying ordering.
         subsets[size] = [r for r in rows if r["id"] in selected]
     return subsets
-
 
 def score_run(baseline, predictions):
     ids, conditions = align_predictions({"baseline": baseline, "run": predictions})

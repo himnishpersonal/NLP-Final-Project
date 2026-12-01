@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import argparse
 from pathlib import Path
 import sys
@@ -18,8 +17,6 @@ def main():
     from huggingface_hub import HfApi
 
     revision = HfApi().dataset_info("facebook/xnli", revision=a.revision).sha
-    # Load only English training text; multilingual training would needlessly
-    # materialize fifteen translations for each of 392k source examples.
     training = load_dataset("facebook/xnli", "en", split="train", revision=revision)
     dataset = {
         split: load_dataset(

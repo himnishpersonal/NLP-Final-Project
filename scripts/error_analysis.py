@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Create a targeted human-review set with all five Spanish conditions."""
-
 import argparse
 import csv
 import json
@@ -44,10 +41,8 @@ def candidate_tags(rows, reference):
         tags.append("neutral_predicted_contradiction_200")
     if gold == 2 and pred["zero_shot"] != 2 and pred["adapt_200"] == 2:
         tags.append("contradiction_corrected_200")
-    # Prediction changes are a triage signal only; they do not prove bad translation.
     if pred["translate_test"] != reference["prediction"]:
         tags.append("translation_vs_english_reference_disagreement")
-    # Provisional agent-selected fidelity checks after inspecting source/MT text.
     if rows["zero_shot"]["id"] in (
         "test:4623",
         "test:4853",

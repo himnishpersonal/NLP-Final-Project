@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Copy small experiment metadata without datasets, caches or model weights."""
-
 import argparse
 import subprocess
 import sys
@@ -23,7 +20,6 @@ def main():
             for name in ("english", "spanish", "spanish_50", "spanish_100")
         },
     }
-    # Check the entire bundle before copying, and never replace different history.
     for name, source in sources.items():
         path = Path(source)
         if not path.is_file():

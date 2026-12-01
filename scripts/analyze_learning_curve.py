@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Analyze fixed-seed or replicated adaptation-size runs; never choose a winner."""
-
 import argparse
 import csv
 import statistics

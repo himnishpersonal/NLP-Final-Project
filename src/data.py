@@ -1,15 +1,11 @@
-"""Language alignment and deterministic sampling without model dependencies."""
-
 import random
 import re
 from collections import Counter
 
 LABELS = ["entailment", "neutral", "contradiction"]
 
-
 def normalize(text):
     return re.sub(r"\s+", " ", text.strip().casefold())
-
 
 def aligned(row, split, position):
     hypothesis = row["hypothesis"]
@@ -35,7 +31,6 @@ def aligned(row, split, position):
         }
     return records
 
-
 def balanced(rows, counts, seed):
     rng = random.Random(seed)
     result = []
@@ -49,18 +44,13 @@ def balanced(rows, counts, seed):
     rng.shuffle(result)
     return result
 
-
 def premise_key(row):
     return normalize(row["en"]["premise"])
-
 
 def pair_key(row):
     return (premise_key(row), normalize(row["en"]["hypothesis"]))
 
-
 def partition(data, seed=42):
-    # Official held-out splits are never moved into training. Group validation by
-    # English premise so parallel versions and related hypotheses stay together.
     test_pairs = {pair_key(r) for r in data["test"]}
     test_premises = {premise_key(r) for r in data["test"]}
     dev = [r for r in data["validation"] if premise_key(r) not in test_premises]
@@ -82,7 +72,6 @@ def partition(data, seed=42):
         **{f"validation_{l}": [r[l] for r in validation] for l in ("en", "es")},
         **{f"test_{l}": [r[l] for r in test] for l in ("en", "es")},
     }
-
 
 def statistics(rows):
     return {"n": len(rows), "labels": dict(Counter(r["label"] for r in rows))}

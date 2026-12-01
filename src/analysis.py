@@ -1,5 +1,3 @@
-"""Shared alignment and scoring for saved experimental predictions."""
-
 from .metrics import classification
 from .utils import index_rows
 

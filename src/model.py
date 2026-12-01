@@ -1,6 +1,3 @@
-"""Shared model loading and sentence-pair tokenization."""
-
-
 def load_classifier(checkpoint, revision=None, attention_implementation=None):
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
     from .data import LABELS
@@ -20,7 +17,6 @@ def load_classifier(checkpoint, revision=None, attention_implementation=None):
         label2id={v: i for i, v in enumerate(LABELS)},
     )
     return tokenizer, model
-
 
 def tokenize(rows, tokenizer, max_length):
     from datasets import Dataset

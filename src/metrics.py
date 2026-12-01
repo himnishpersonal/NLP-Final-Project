@@ -1,7 +1,4 @@
-"""Metrics and paired uncertainty; no training dependencies."""
-
 import random
-
 
 def classification(gold, predicted):
     if not gold or len(gold) != len(predicted):
@@ -23,7 +20,6 @@ def classification(gold, predicted):
         "per_class_f1": f1,
         "confusion_matrix": matrix,
     }
-
 
 def paired_difference(first, second, seed=42, repetitions=10000):
     """Accuracy(second) - Accuracy(first), in percentage points."""

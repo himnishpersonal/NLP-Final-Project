@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Check frozen result bytes, ID alignment and reproducibility of saved metrics."""
-
 import hashlib
 import json
 from pathlib import Path

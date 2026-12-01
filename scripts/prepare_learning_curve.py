@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Freeze nested 50/100-example subsets within the existing Spanish 200."""
-
 import argparse
 import json
 from pathlib import Path

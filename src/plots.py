@@ -1,7 +1,4 @@
-"""Plots for reports; labels are consistent across analysis commands."""
-
 from .data import LABELS
-
 
 def confusion_matrix_plot(matrix, path, title):
     import matplotlib

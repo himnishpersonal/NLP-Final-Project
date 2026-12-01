@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import argparse
 import csv
 import random
@@ -68,7 +67,6 @@ def main():
         confusion_matrix_plot(
             metrics["confusion_matrix"], out / f"{name}_confusion.png", name
         )
-    # Sample across help, harm and persistent errors, rather than only improvements.
     buckets = {"helps": [], "hurts": [], "other_errors": []}
     for i in ids:
         b = sets["spanish"][i]
